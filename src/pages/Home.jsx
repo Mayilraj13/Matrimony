@@ -1,106 +1,293 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  ArrowDown,
   ArrowRight,
-  Check,
-  Compass,
+  BadgeCheck,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   Heart,
   LockKeyhole,
   MessageCircleHeart,
-  SlidersHorizontal,
+  Search,
+  ShieldCheck,
   Sparkles,
-  UserRound
+  UserRound,
+  UsersRound
 } from 'lucide-react';
 
-const principles = [
+const heroSlides = [
   {
-    icon: SlidersHorizontal,
-    title: 'Your preferences, your choice',
-    description: 'Share only the details you want. Community and religion are optional.'
+    image: '/images/hero/img9.webp',
+    alt: 'A bride in red wedding attire seated while family members assist her.',
+    title: 'A family moment',
+    description: 'A quiet moment during wedding preparations.'
   },
   {
-    icon: LockKeyhole,
-    title: 'Privacy deserves care',
-    description: 'Keep sensitive documents private and choose how your profile appears.'
+    image: '/images/hero/img8.webp',
+    alt: 'A bride and groom sharing a wedding ritual surrounded by family.',
+    title: 'A shared tradition',
+    description: 'A joyful moment together.'
   },
   {
-    icon: MessageCircleHeart,
-    title: 'A more thoughtful way to meet',
-    description: 'Explore profiles and express interest when a connection feels right.'
+    image: '/images/hero/img7.webp',
+    alt: 'A groom adjusts the bride’s garland during a wedding ceremony.',
+    objectPosition: 'center top',
+    title: 'A joyful ceremony',
+    description: 'Celebrating a new beginning.'
+  },
+  {
+    image: '/images/hero/img6.webp',
+    alt: 'Bride and groom seated together beneath flower garlands.',
+    objectPosition: 'center top',
+    title: 'A celebration together',
+    description: 'A festive moment shared with loved ones.'
+  },
+  {
+    image: '/images/hero/img5.webp',
+    alt: 'A bride and groom taking part in a wedding ritual.',
+    objectPosition: 'center top',
+    title: 'A meaningful ritual',
+    description: 'Small moments make a celebration memorable.'
+  },
+  {
+    image: '/images/hero/img4.webp',
+    alt: 'Newlyweds sharing a smiling moment.',
+    objectPosition: 'center top',
+    title: 'A tender moment',
+    description: 'A warm beginning to a new chapter.'
+  },
+  {
+    image: '/images/hero/img3.webp',
+    alt: 'Bride and groom seated close together at their wedding.',
+    title: 'Together in the moment',
+    description: 'A quiet pause amid the celebrations.'
+  },
+  {
+    image: '/images/hero/img2.webp',
+    alt: 'Newlyweds posing together in an outdoor garden.',
+    scale: 1.5,
+    title: 'A garden celebration',
+    description: 'Two people beginning their next chapter.'
+  },
+  {
+    image: '/images/hero/img1.webp',
+    alt: 'Bride and groom seated together on a decorated wedding stage.',
+    scale: 1.35,
+    title: 'A beautiful beginning',
+    description: 'A moment to remember.'
   }
 ];
 
-const steps = [
-  ['01', 'Create your profile', 'Tell your story at your own pace. You can leave optional details blank.'],
-  ['02', 'Choose what matters', 'Set preferences that feel right for you—without being forced into a category.'],
-  ['03', 'Discover and connect', 'Explore profiles and send an interest when you would like to start a conversation.']
+const stories = [
+  {
+    names: 'Ananya & Karthik',
+    location: 'Chennai · Sample story',
+    quote: '“Our families had different questions. We appreciated having the space to get to know each other first.”',
+    image: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=85',
+    alt: 'A couple sharing a quiet moment at their wedding'
+  },
+  {
+    names: 'Meera & Arjun',
+    location: 'Bengaluru · Sample story',
+    quote: '“It felt good to share the things that mattered to us, without being defined by a checklist.”',
+    image: 'https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=900&q=85',
+    alt: 'A couple celebrating together outdoors'
+  },
+  {
+    names: 'Sara & Rohan',
+    location: 'Hyderabad · Sample story',
+    quote: '“We took our time, asked thoughtful questions, and let our families join the conversation when we were ready.”',
+    image: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=900&q=85',
+    alt: 'Newlyweds smiling together during a celebration'
+  }
+];
+
+const faqs = [
+  {
+    question: 'Do I have to share my religion or community?',
+    answer: 'No. Religion and community are optional. You can leave them blank and decide which details belong on your profile.'
+  },
+  {
+    question: 'Can my family help me create a profile?',
+    answer: 'Yes. Profiles can be created by you or by a family member on your behalf. The person represented should be involved in decisions about their information and connections.'
+  },
+  {
+    question: 'Who can see my photos and contact details?',
+    answer: 'Your privacy controls let you choose what you share. Photos and contact information should remain private unless you allow access.'
+  },
+  {
+    question: 'Is Saathi a dating app?',
+    answer: 'Saathi is designed for adults seeking marriage and meaningful long-term partnerships. The experience focuses on thoughtful profiles and mutual interest, not swiping.'
+  },
+  {
+    question: 'Are paid membership plans available?',
+    answer: 'Not in this current build. Membership information will be clearly displayed before any paid plan is offered.'
+  }
+];
+
+const plans = [
+  {
+    name: 'Start',
+    description: 'Create a profile and begin exploring at your own pace.',
+    detail: 'Profile creation',
+    featured: false
+  },
+  {
+    name: 'Connect',
+    description: 'A future option for members who want additional ways to connect.',
+    detail: 'Coming soon',
+    featured: true
+  },
+  {
+    name: 'Family',
+    description: 'A future option for families supporting a member’s search.',
+    detail: 'Coming soon',
+    featured: false
+  }
 ];
 
 export default function Home() {
+  const [lookingFor, setLookingFor] = useState('');
+  const [ageRange, setAgeRange] = useState('');
+  const [community, setCommunity] = useState('');
+  const [location, setLocation] = useState('');
+  const [searchMessage, setSearchMessage] = useState('');
+  const [activeSlide, setActiveSlide] = useState(0);
+  const searchSectionRef = useRef(null);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % heroSlides.length);
+    }, 4000);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!searchMessage || !searchSectionRef.current) return undefined;
+
+    const dismissAfterMovingOn = () => {
+      if (searchSectionRef.current?.getBoundingClientRect().top < -80) {
+        setSearchMessage('');
+      }
+    };
+
+    window.addEventListener('scroll', dismissAfterMovingOn, { passive: true });
+    return () => window.removeEventListener('scroll', dismissAfterMovingOn);
+  }, [searchMessage]);
+
+  useEffect(() => {
+    const sections = document.querySelectorAll('[data-reveal]');
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    sections.forEach((section) => {
+      section.classList.add('reveal-pending');
+      observer.observe(section);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
+  function submitSearch(event) {
+    event.preventDefault();
+    const criteria = [lookingFor, ageRange, community, location].filter(Boolean).join(' · ');
+    setSearchMessage(
+      criteria
+        ? 'Your preferences are ready. Create a profile to explore introductions that fit.'
+        : 'Choose one or more preferences, or create a profile to begin exploring.'
+    );
+  }
+
+  function showSlide(index) {
+    setActiveSlide((index + heroSlides.length) % heroSlides.length);
+    setManuallyPaused(true);
+  }
+
   return (
     <main>
-      <section className="relative isolate overflow-hidden">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_75%_35%,_#ffead5_0%,_transparent_44%),linear-gradient(180deg,_#fffaf5_0%,_#fff_100%)]" />
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:grid-cols-[1.05fr_0.95fr] md:py-24 lg:px-8">
+      <section id="hero" className="relative isolate overflow-hidden bg-[#F7F5F3]">
+        <svg aria-hidden="true" viewBox="0 0 1600 850" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-90">
+          <path d="M-160 680 C160 140 470 110 760 390 C1010 630 1300 760 1760 180" fill="none" stroke="#E6E0F0" strokeWidth="105" strokeLinecap="round" />
+          <path d="M-160 720 C180 180 490 150 780 430 C1030 670 1320 800 1780 220" fill="none" stroke="#D8CDE7" strokeWidth="26" strokeLinecap="round" opacity=".8" />
+        </svg>
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-14 pt-12 sm:px-6 sm:pb-16 sm:pt-16 lg:grid-cols-[1.05fr_.95fr] lg:px-8 lg:py-20">
           <div className="max-w-2xl">
-            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/80 px-4 py-2 text-sm font-semibold text-brand-800">
+            <p className="inline-flex items-center gap-2 rounded-full border border-[#D4C9E2] bg-white/80 px-4 py-2 text-sm font-semibold text-[#4A3A59]">
               <Sparkles className="h-4 w-4" aria-hidden="true" />
-              A more personal way to meet
+              A thoughtful path to marriage
             </p>
-            <h1 className="text-4xl font-semibold leading-[1.12] tracking-tight text-gray-950 sm:text-5xl lg:text-6xl">
-              Find a connection that feels like <span className="text-brand-700">you.</span>
+            <h1 className="mt-6 max-w-xl font-display text-[2.6rem] leading-[1.08] tracking-tight text-[#2E211A] sm:text-6xl">
+              A meaningful beginning, <span className="text-[#6F4E37]">on your terms.</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-8 text-gray-600">
-              A thoughtful space for adults seeking marriage—across cultures, faiths, languages,
-              and the many things that make each of us unique.
+            <p className="mt-5 max-w-xl text-base leading-7 text-[#51443D] sm:text-lg sm:leading-8">
+              Meet with intention. Share what matters to you, involve your family when you choose,
+              and discover people who are also looking for a lasting partnership.
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link
-                to="/register"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-800 px-6 py-3.5 font-semibold text-white shadow-lg shadow-brand-900/10 transition hover:bg-brand-900 focus:outline-none focus:ring-2 focus:ring-brand-700 focus:ring-offset-2"
-              >
-                Start your profile <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-              <Link
-                to="/how-it-works"
-                className="inline-flex items-center justify-center rounded-xl border border-orange-200 bg-white/80 px-6 py-3.5 font-semibold text-brand-900 transition hover:bg-orange-50 focus:outline-none focus:ring-2 focus:ring-brand-700 focus:ring-offset-2"
-              >
-                See how it works
-              </Link>
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <a href="#partner-search" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#6F4E37] px-5 py-3 font-semibold text-white shadow-sm transition hover:bg-[#523923] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6F4E37]">
+                Find ur Partner <ArrowDown className="h-4 w-4" aria-hidden="true" />
+              </a>
             </div>
-            <p className="mt-4 text-sm text-gray-500">For adults 18 and over · No community required</p>
           </div>
 
-          <div className="relative mx-auto w-full max-w-lg">
-            <div aria-hidden="true" className="absolute -left-5 top-10 h-24 w-24 rounded-full bg-orange-200/60 blur-2xl" />
-            <div aria-hidden="true" className="absolute -bottom-5 right-4 h-32 w-32 rounded-full bg-rose-200/60 blur-2xl" />
-            <div className="relative rounded-[2rem] border border-white bg-white/80 p-4 shadow-2xl shadow-orange-900/10 backdrop-blur sm:p-6">
-              <div className="rounded-[1.5rem] bg-gradient-to-br from-brand-800 via-brand-700 to-[#bd6849] p-7 text-white sm:p-9">
-                <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold tracking-wide">MADE FOR EVERY STORY</span>
-                  <Heart className="h-5 w-5" aria-hidden="true" />
+          <div className="relative mx-auto w-full max-w-[540px]">
+            <div aria-hidden="true" className="absolute -bottom-5 -left-5 h-32 w-32 rounded-full bg-[#E6E0F0] blur-2xl" />
+            <div className="relative rounded-[1.75rem] border border-white/80 bg-white p-2.5 shadow-[0_24px_70px_rgba(46,33,26,0.14)] sm:p-3">
+              <div
+                className="relative h-[330px] overflow-hidden rounded-[1.25rem] bg-[#D9D2C9] sm:h-[390px]"
+                role="region"
+                aria-roledescription="carousel"
+                aria-label="Wedding moments"
+              >
+                {heroSlides.map((slide, index) => (
+                  <img
+                    key={slide.image}
+                    src={slide.image}
+                    alt={index === activeSlide ? slide.alt : ''}
+                    aria-hidden={index !== activeSlide}
+                    style={{
+                      objectPosition: slide.objectPosition || 'center',
+                      transform: slide.scale ? `scale(${slide.scale})` : undefined
+                    }}
+                    className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 motion-reduce:transition-none ${
+                      index === activeSlide ? 'opacity-100' : 'opacity-0'
+                    }`}
+                  />
+                ))}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#2E211A]/75 via-transparent to-[#2E211A]/10" />
+                <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-2 text-xs font-semibold text-[#2E211A] shadow sm:left-5 sm:top-5">
+                  <ShieldCheck className="h-4 w-4 text-[#6F4E37]" aria-hidden="true" />
+                  Wedding moments
                 </div>
-                <div className="mt-12 max-w-sm">
-                  <p className="text-sm font-medium text-orange-100">There is no one way to find your person.</p>
-                  <h2 className="mt-3 text-3xl font-semibold leading-tight sm:text-4xl">Your story. Your pace. Your choices.</h2>
-                </div>
-                <div className="mt-10 flex flex-wrap gap-2">
-                  {['Share what feels right', 'Explore openly', 'Connect respectfully'].map((item) => (
-                    <span key={item} className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-2 text-xs">
-                      <Check className="h-3.5 w-3.5" aria-hidden="true" /> {item}
+                <div className="absolute inset-x-4 bottom-4 text-white sm:inset-x-6 sm:bottom-5">
+                  <p className="text-sm font-medium text-white/85">{heroSlides[activeSlide].description}</p>
+                  <p className="mt-1 font-display text-3xl leading-tight sm:text-4xl">{heroSlides[activeSlide].title}</p>
+                  <div className="mt-4 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <button type="button" onClick={() => showSlide(activeSlide - 1)} aria-label="Previous wedding photo" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur transition hover:bg-white/35 focus-visible:outline-white">
+                        <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+                      </button>
+                      <button type="button" onClick={() => showSlide(activeSlide + 1)} aria-label="Next wedding photo" className="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur transition hover:bg-white/35 focus-visible:outline-white">
+                        <ChevronRight className="h-5 w-5" aria-hidden="true" />
+                      </button>
+                    </div>
+                    <span className="rounded-full bg-black/35 px-3 py-1.5 text-xs font-semibold text-white" aria-live="polite">
+                      {activeSlide + 1} / {heroSlides.length}
                     </span>
-                  ))}
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-3 p-2 pt-5 sm:gap-4 sm:p-4">
-                <div className="rounded-2xl bg-orange-50 p-4">
-                  <Compass className="h-5 w-5 text-brand-700" aria-hidden="true" />
-                  <p className="mt-3 text-sm font-semibold text-gray-900">Explore at your pace</p>
-                  <p className="mt-1 text-xs leading-5 text-gray-600">No pressure to share everything.</p>
-                </div>
-                <div className="rounded-2xl bg-rose-50 p-4">
-                  <UserRound className="h-5 w-5 text-rose-700" aria-hidden="true" />
-                  <p className="mt-3 text-sm font-semibold text-gray-900">Be seen as yourself</p>
-                  <p className="mt-1 text-xs leading-5 text-gray-600">Your background is yours to define.</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -108,61 +295,196 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-y border-orange-100 bg-white" aria-label="Our approach">
-        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:px-6 md:grid-cols-3 lg:px-8">
-          {principles.map(({ icon: Icon, title, description }) => (
-            <article key={title} className="flex gap-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-brand-800">
-                <Icon className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <div>
-                <h2 className="font-semibold text-gray-900">{title}</h2>
-                <p className="mt-1 text-sm leading-6 text-gray-600">{description}</p>
+      <section id="partner-search" ref={searchSectionRef} data-reveal className="relative z-10 mx-auto -mt-2 max-w-7xl scroll-mt-24 px-4 pb-10 sm:px-6 lg:-mt-8 lg:px-8">
+        <div className="rounded-2xl border border-[#E5E4E2] bg-white p-5 shadow-[0_12px_40px_rgba(46,33,26,0.08)] sm:p-7">
+          <div className="mb-5 flex items-start gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6E0F0] text-[#4A3A59]">
+              <Search className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h2 className="font-display text-2xl font-semibold text-[#2E211A] sm:text-3xl">Begin with what matters to you</h2>
+              <p className="mt-1 text-sm leading-6 text-[#51443D]">These are optional starting preferences, not rules for who you can meet.</p>
+            </div>
+          </div>
+          <form onSubmit={submitSearch} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1.1fr_1fr_1.2fr_1fr_auto] lg:items-end">
+            <label className="block text-sm font-semibold text-[#2E211A]">
+              I’m looking for
+              <select value={lookingFor} onChange={(event) => setLookingFor(event.target.value)} className="mt-2 min-h-12 w-full rounded-xl border border-[#CBC6C1] bg-white px-3 text-sm font-normal text-[#2E211A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#6F4E37]">
+                <option value="">Select</option>
+                <option>Women</option>
+                <option>Men</option>
+                <option>Any gender</option>
+                <option>Prefer to discuss</option>
+              </select>
+            </label>
+            <label className="block text-sm font-semibold text-[#2E211A]">
+              Age range
+              <select value={ageRange} onChange={(event) => setAgeRange(event.target.value)} className="mt-2 min-h-12 w-full rounded-xl border border-[#CBC6C1] bg-white px-3 text-sm font-normal text-[#2E211A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#6F4E37]">
+                <option value="">Any age</option>
+                <option>21–28</option>
+                <option>25–32</option>
+                <option>30–38</option>
+                <option>35+</option>
+              </select>
+            </label>
+            <label className="block text-sm font-semibold text-[#2E211A]">
+              Community <span className="font-normal text-[#62554D]">(optional)</span>
+              <input value={community} onChange={(event) => setCommunity(event.target.value)} placeholder="Any community" className="mt-2 min-h-12 w-full rounded-xl border border-[#CBC6C1] bg-white px-3 text-sm font-normal text-[#2E211A] placeholder:text-[#62554D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#6F4E37]" />
+            </label>
+            <label className="block text-sm font-semibold text-[#2E211A]">
+              Location
+              <input value={location} onChange={(event) => setLocation(event.target.value)} placeholder="City or region" className="mt-2 min-h-12 w-full rounded-xl border border-[#CBC6C1] bg-white px-3 text-sm font-normal text-[#2E211A] placeholder:text-[#62554D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#6F4E37]" />
+            </label>
+            <button type="submit" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#6F4E37] px-5 font-semibold text-white transition hover:bg-[#523923] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6F4E37]">
+              <Search className="h-4 w-4" aria-hidden="true" /> Explore
+            </button>
+          </form>
+          {searchMessage && <p role="status" className="mt-4 rounded-xl bg-[#F1EDF6] px-4 py-3 text-sm font-medium text-[#3F334B]">{searchMessage}</p>}
+        </div>
+      </section>
+
+      <section id="how-it-works" data-reveal className="mx-auto max-w-7xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#6F4E37]">A considered journey</p>
+            <h2 className="mt-3 max-w-lg font-display text-4xl leading-tight text-[#2E211A] sm:text-5xl">Meet with intention, not urgency.</h2>
+          </div>
+          <p className="max-w-2xl text-base leading-7 text-[#51443D] lg:justify-self-end">
+            Marriage is a meaningful decision. Saathi makes room for you to learn about someone,
+            involve the people you trust, and take each step at a pace that feels comfortable.
+          </p>
+        </div>
+        <div className="mt-9 grid gap-4 md:grid-cols-3">
+          {[
+            { icon: UserRound, title: 'Share your story', text: 'Create a profile that reflects who you are. Add only the personal and family details you choose.' },
+            { icon: Search, title: 'Explore thoughtfully', text: 'Use preferences to help with discovery. Keep an open mind; filters never have to define your search.' },
+            { icon: MessageCircleHeart, title: 'Connect with care', text: 'Send an interest, wait for mutual acceptance, and start a conversation when both people are ready.' }
+          ].map(({ icon: Icon, title, text }) => (
+            <article key={title} className="rounded-2xl border border-[#E5E4E2] bg-white p-6 shadow-[0_6px_22px_rgba(46,33,26,0.04)]">
+              <div className="flex items-center justify-between">
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E6E0F0] text-[#4A3A59]"><Icon className="h-5 w-5" aria-hidden="true" /></span>
+              </div>
+              <h3 className="mt-5 text-lg font-bold text-[#2E211A]">{title}</h3>
+              <p className="mt-2 text-sm leading-6 text-[#51443D]">{text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="safety" data-reveal className="scroll-mt-24 bg-[#E6E0F0]">
+        <div className="mx-auto grid max-w-7xl gap-9 px-4 py-14 sm:px-6 sm:py-16 lg:grid-cols-[.95fr_1.05fr] lg:items-center lg:px-8 lg:py-20">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-2 text-sm font-semibold text-[#3F334B]">
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Trust, with transparency
+            </span>
+            <h2 className="mt-5 max-w-xl font-display text-4xl leading-tight text-[#2E211A] sm:text-5xl">Privacy is part of the promise.</h2>
+            <p className="mt-4 max-w-xl leading-7 text-[#40364A]">
+              A verified badge should explain what was checked. Your photo and contact details
+              should never be treated as public by default.
+            </p>
+            <Link to="/privacy" className="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-[#3F334B] underline decoration-[#8B7B9C] underline-offset-4 hover:text-[#2E211A]">
+              Read how privacy works <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {[
+              { icon: BadgeCheck, title: 'Verification explained', text: 'When a profile is checked, members should be told what was reviewed—not left to guess what “verified” means.' },
+              { icon: LockKeyhole, title: 'Details stay in your hands', text: 'Choose who can see your photos and contact details. Private documents stay private unless you grant access.' },
+              { icon: UsersRound, title: 'Family, by your choice', text: 'A family member may help, while the person represented remains central to their profile and decisions.' },
+              { icon: Heart, title: 'Respect is expected', text: 'Block or report concerning behavior. Take conversations at a pace that feels safe for you.' }
+            ].map(({ icon: Icon, title, text }) => (
+              <article key={title} className="rounded-2xl border border-white/80 bg-white/85 p-5">
+                <Icon className="h-5 w-5 text-[#6F4E37]" aria-hidden="true" />
+                <h3 className="mt-3 font-bold text-[#2E211A]">{title}</h3>
+                <p className="mt-2 text-sm leading-6 text-[#51443D]">{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="stories" data-reveal className="mx-auto max-w-7xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#6F4E37]">Stories of togetherness</p>
+            <h2 className="mt-3 font-display text-4xl leading-tight text-[#2E211A] sm:text-5xl">Every beginning is different.</h2>
+          </div>
+          <p className="max-w-md text-sm leading-6 text-[#51443D]">Illustrative sample stories. These are examples, not testimonials from actual Saathi members.</p>
+        </div>
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {stories.map((story) => (
+            <article key={story.names} className="overflow-hidden rounded-2xl border border-[#E5E4E2] bg-white shadow-sm">
+              <div className="h-52 overflow-hidden bg-[#D8D2CC]">
+                <img src={story.image} alt={story.alt} loading="lazy" className="h-full w-full object-cover" />
+              </div>
+              <div className="p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-bold text-[#2E211A]">{story.names}</h3>
+                  <Heart className="h-4 w-4 shrink-0 text-[#6F4E37]" aria-hidden="true" />
+                </div>
+                <p className="mt-1 text-xs font-medium text-[#62554D]">{story.location}</p>
+                <blockquote className="mt-4 text-sm leading-6 text-[#40362F]">{story.quote}</blockquote>
               </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-20 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand-700">A simple beginning</p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-tight text-gray-950 sm:text-4xl">Meet in a way that feels right</h2>
-          <p className="mt-4 leading-7 text-gray-600">Take the next step when you are ready. You stay in control along the way.</p>
+      <section id="membership" data-reveal className="scroll-mt-24 bg-[#F7F5F3]">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#6F4E37]">Membership</p>
+            <h2 className="mt-3 font-display text-4xl leading-tight text-[#2E211A] sm:text-5xl">Clear choices, when you’re ready.</h2>
+            <p className="mt-4 leading-7 text-[#51443D]">Start with a profile. Any future paid features will be explained before you’re asked to make a decision.</p>
+          </div>
+          <div className="mt-6 grid gap-3 sm:mt-8 sm:gap-4 md:grid-cols-3">
+            {plans.map((plan) => (
+              <article key={plan.name} className={`rounded-xl border p-4 sm:rounded-2xl sm:p-5 md:p-6 ${plan.featured ? 'border-[#6F4E37] bg-[#6F4E37] text-white shadow-lg' : 'border-[#E5E4E2] bg-white text-[#2E211A]'}`}>
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className={`font-display text-xl font-semibold sm:text-2xl ${plan.featured ? 'text-white' : 'text-[#2E211A]'}`}>{plan.name}</h3>
+                  {plan.featured && <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white">Coming soon</span>}
+                </div>
+                <p className={`mt-2 text-sm leading-6 sm:mt-3 sm:min-h-12 ${plan.featured ? 'text-white/85' : 'text-[#51443D]'}`}>{plan.description}</p>
+                <div className={`mt-3 border-t pt-3 text-sm font-semibold sm:mt-5 sm:pt-4 ${plan.featured ? 'border-white/20 text-white' : 'border-[#E5E4E2] text-[#6F4E37]'}`}>
+                  {plan.detail}
+                </div>
+              </article>
+            ))}
+          </div>
+          <p className="mt-5 text-center text-xs text-[#62554D]">Paid plans and checkout are not active in this version.</p>
         </div>
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {steps.map(([number, title, description]) => (
-            <article key={number} className="rounded-2xl border border-orange-100 bg-white p-6 shadow-sm">
-              <span className="text-sm font-bold tracking-widest text-brand-700">{number}</span>
-              <h3 className="mt-4 text-xl font-semibold text-gray-900">{title}</h3>
-              <p className="mt-3 leading-7 text-gray-600">{description}</p>
-            </article>
+      </section>
+
+      <section id="faq" data-reveal className="mx-auto max-w-4xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20">
+        <div className="text-center">
+          <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#6F4E37]">Good to know</p>
+          <h2 className="mt-3 font-display text-4xl text-[#2E211A] sm:text-5xl">Questions, answered.</h2>
+        </div>
+        <div className="mt-8 divide-y divide-[#E5E4E2] rounded-2xl border border-[#E5E4E2] bg-white px-5 sm:px-7">
+          {faqs.map((faq) => (
+            <details key={faq.question} className="group py-5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left font-semibold text-[#2E211A] marker:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6F4E37]">
+                {faq.question}
+                <ChevronDown className="h-5 w-5 shrink-0 text-[#6F4E37] transition group-open:rotate-180" aria-hidden="true" />
+              </summary>
+              <p className="mt-3 max-w-3xl pr-8 text-sm leading-6 text-[#51443D]">{faq.answer}</p>
+            </details>
           ))}
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="grid gap-8 rounded-[2rem] bg-[#f7eee7] p-7 sm:p-10 md:grid-cols-[1fr_auto] md:items-center md:p-12">
-          <div className="max-w-2xl">
-            <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand-700">Thoughtful by design</p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-gray-950">Your personal details deserve care.</h2>
-            <p className="mt-4 leading-7 text-gray-700">
-              Keep community and cultural details optional, decide what belongs in your profile,
-              and keep sensitive documents private unless you choose otherwise.
-            </p>
+      <section data-reveal className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-16 sm:px-6 lg:px-8">
+        <div className="relative overflow-hidden rounded-[1.75rem] bg-[#2E211A] px-6 py-10 text-white sm:px-10 sm:py-12">
+          <div aria-hidden="true" className="saathi-ribbon absolute -right-40 -top-40 h-[420px] w-[600px] opacity-50" />
+          <div className="relative z-10 max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#E6E0F0]">A thoughtful first step</p>
+            <h2 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">Your next chapter starts with a conversation.</h2>
+            <p className="mt-4 max-w-xl leading-7 text-white/80">Build a profile that feels true to you. You can decide what to share, and when.</p>
+            <Link to="/register" className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 font-semibold text-[#2E211A] transition hover:bg-[#E6E0F0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              Create your profile <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
-          <Link to="/privacy" className="inline-flex items-center gap-2 font-semibold text-brand-800 hover:text-brand-900">
-            Read about privacy <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
         </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 pb-20 text-center sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-semibold tracking-tight text-gray-950">Ready to begin your story?</h2>
-        <p className="mx-auto mt-3 max-w-xl leading-7 text-gray-600">Create an account to start building a profile that reflects what matters to you.</p>
-        <Link to="/register" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-brand-800 px-6 py-3.5 font-semibold text-white transition hover:bg-brand-900">
-          Join Saathi <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
       </section>
     </main>
   );

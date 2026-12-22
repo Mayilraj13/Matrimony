@@ -28,6 +28,12 @@ Never put `SUPABASE_SERVICE_ROLE_KEY` in Vite or any `VITE_*` variable.
 - Keep privileged operations and service-role credentials in the Express backend.
 - Admin role grants must be applied only by a trusted database administrator.
 
+### Signup verification email
+
+- In Supabase Dashboard → Authentication → Email Templates → Confirm signup, set the subject to `Confirm your Saathi email address` and use `supabase/templates/confirm-signup.html` as the message body.
+- Keep email confirmation enabled and allow the local and production app URLs in Authentication → URL Configuration.
+- The default Supabase email service is for testing and is restricted to project team addresses. For member signups, configure custom SMTP with a verified sender domain and use `Saathi` as the sender name. Keep SMTP credentials in Supabase settings, never in this repository.
+
 ## Commands
 
 - `npm run dev` - run frontend and backend

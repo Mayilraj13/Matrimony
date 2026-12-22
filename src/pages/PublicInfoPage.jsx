@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, CircleHelp } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, CircleHelp } from 'lucide-react';
 
 export const publicPages = {
   '/about': {
@@ -57,21 +57,6 @@ export const publicPages = {
     ],
     note: 'This page describes the current development build and is not an offer to sell a subscription.'
   },
-  '/contact': {
-    eyebrow: 'Contact',
-    title: 'We want to hear what would help.',
-    intro: 'Questions about getting started, accessibility, or improving the experience are welcome.',
-    sections: [
-      {
-        title: 'Support contact',
-        description: 'A support email address and contact form have not been configured for this development build. Contact details should be added here before the service is opened to the public.'
-      },
-      {
-        title: 'A note about sensitive information',
-        description: 'Do not send passwords, verification codes, identity documents, or private family details through an unverified email or message.'
-      }
-    ]
-  },
   '/help': {
     eyebrow: 'Help and FAQs',
     title: 'A few useful answers to begin.',
@@ -107,6 +92,7 @@ export const publicPages = {
     eyebrow: 'Terms',
     title: 'A respectful community starts with all of us.',
     intro: 'Use Saathi honestly and respectfully. The service is intended only for adults aged 18 and over.',
+    backLink: { href: '/', label: 'Back to home' },
     sections: [
       {
         title: 'Respect other members',
@@ -148,6 +134,12 @@ export default function PublicInfoPage({ page }) {
     <main>
       <section className="border-b border-orange-100 bg-gradient-to-br from-orange-50 via-[#fffaf5] to-white">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8 lg:py-20">
+          {page.backLink && (
+            <Link to={page.backLink.href} className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 transition hover:text-brand-900">
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              {page.backLink.label}
+            </Link>
+          )}
           <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand-700">{page.eyebrow}</p>
           <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-tight tracking-tight text-gray-950 sm:text-5xl">{page.title}</h1>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-gray-600">{page.intro}</p>

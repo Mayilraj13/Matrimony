@@ -18,7 +18,6 @@ Saathi is an inclusive, privacy-focused matrimonial platform built with React, V
    `npm run dev`
 5. Open `http://localhost:5173`.
 
-Never put `SUPABASE_SERVICE_ROLE_KEY` in Vite or any `VITE_*` variable.
 
 ## Supabase setup
 

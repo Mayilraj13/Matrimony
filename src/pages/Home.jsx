@@ -8,11 +8,13 @@ import {
   ChevronLeft,
   ChevronRight,
   Heart,
+  Instagram,
   LockKeyhole,
+  Linkedin,
+  Mail,
   MessageCircleHeart,
   Search,
   ShieldCheck,
-  Sparkles,
   UserRound,
   UsersRound
 } from 'lucide-react';
@@ -226,7 +228,6 @@ export default function Home() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 pb-14 pt-12 sm:px-6 sm:pb-16 sm:pt-16 lg:grid-cols-[1.05fr_.95fr] lg:px-8 lg:py-20">
           <div className="max-w-2xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-[#D4C9E2] bg-white/80 px-4 py-2 text-sm font-semibold text-[#4A3A59]">
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
               A thoughtful path to marriage
             </p>
             <h1 className="mt-6 max-w-xl font-display text-[2.6rem] leading-[1.08] tracking-tight text-[#2E211A] sm:text-6xl">
@@ -473,16 +474,35 @@ export default function Home() {
         </div>
       </section>
 
-      <section data-reveal className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-[1.75rem] bg-[#2E211A] px-6 py-10 text-white sm:px-10 sm:py-12">
+      <section id="contact" data-reveal className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-16 sm:px-6 lg:px-8">
+        <div className="relative grid gap-8 overflow-hidden rounded-[1.75rem] bg-[#2E211A] px-6 py-10 text-white sm:px-10 sm:py-12 md:grid-cols-[1.2fr_.8fr] md:items-center">
           <div aria-hidden="true" className="saathi-ribbon absolute -right-40 -top-40 h-[420px] w-[600px] opacity-50" />
           <div className="relative z-10 max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#E6E0F0]">A thoughtful first step</p>
-            <h2 className="mt-3 font-display text-4xl leading-tight sm:text-5xl">Your next chapter starts with a conversation.</h2>
-            <p className="mt-4 max-w-xl leading-7 text-white/80">Build a profile that feels true to you. You can decide what to share, and when.</p>
-            <Link to="/register" className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-white px-5 py-3 font-semibold text-[#2E211A] transition hover:bg-[#E6E0F0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
-              Create your profile <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            <h2 className="font-display text-4xl leading-tight sm:text-5xl">We’re here to help.</h2>
+            <p className="mt-4 max-w-xl leading-7 text-white/80">Have a question about getting started or using Saathi? Reach us by email or connect with us on social media.</p>
+          </div>
+          <div className="relative z-10 grid gap-3 sm:grid-cols-3 md:grid-cols-1">
+            <a href="mailto:contact@saathi.com" className="flex min-h-16 items-center gap-3 rounded-xl bg-white/10 px-4 py-3 text-white transition hover:bg-white/20 focus-visible:outline-white">
+              <Mail className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span className="min-w-0">
+                <span className="block text-xs font-semibold uppercase tracking-wide text-white/70">Email</span>
+                <span className="block break-all text-sm font-semibold">contact@saathi.com</span>
+              </span>
+            </a>
+            <a href="https://www.linkedin.com/company/saathi2005/" target="_blank" rel="noopener noreferrer" className="flex min-h-16 items-center gap-3 rounded-xl bg-white/10 px-4 py-3 text-white transition hover:bg-white/20 focus-visible:outline-white">
+              <Linkedin className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span className="min-w-0">
+                <span className="block text-xs font-semibold uppercase tracking-wide text-white/70">LinkedIn</span>
+                <span className="block text-sm font-semibold">Saathi</span>
+              </span>
+            </a>
+            <a href="https://www.instagram.com/saathi2005/" target="_blank" rel="noopener noreferrer" className="flex min-h-16 items-center gap-3 rounded-xl bg-white/10 px-4 py-3 text-white transition hover:bg-white/20 focus-visible:outline-white">
+              <Instagram className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <span className="min-w-0">
+                <span className="block text-xs font-semibold uppercase tracking-wide text-white/70">Instagram</span>
+                <span className="block text-sm font-semibold">@saathi2005</span>
+              </span>
+            </a>
           </div>
         </div>
       </section>

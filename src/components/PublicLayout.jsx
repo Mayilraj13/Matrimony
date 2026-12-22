@@ -7,7 +7,17 @@ const nav = [
   ['Safety', '/#safety'],
   ['Plans', '/#membership'],
   ['Help', '/#faq'],
-  ['Stories', '/#stories']
+  ['Stories', '/#stories'],
+  ['Contact', '/#contact']
+];
+
+const footerNav = [
+  ['How it works', '/#how-it-works'],
+  ['Plans', '/#membership'],
+  ['Help', '/#faq'],
+  ['Privacy', '/privacy'],
+  ['Terms', '/terms'],
+  ['Contact', '/#contact']
 ];
 
 export default function PublicLayout() {
@@ -103,12 +113,19 @@ export default function PublicLayout() {
             <span className="hidden text-sm text-[#51443D] sm:inline">A thoughtful path to marriage.</span>
           </div>
           <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-[#51443D] sm:text-sm">
-            <Link to="/how-it-works" className="hover:text-[#6F4E37]">How it works</Link>
-            <Link to="/plans" className="hover:text-[#6F4E37]">Plans</Link>
-            <Link to="/help" className="hover:text-[#6F4E37]">Help</Link>
-            <Link to="/privacy" className="hover:text-[#6F4E37]">Privacy</Link>
-            <Link to="/terms" className="hover:text-[#6F4E37]">Terms</Link>
-            <Link to="/contact" className="hover:text-[#6F4E37]">Contact</Link>
+            {footerNav.map(([label, path]) => path.startsWith('/#') ? (
+              <a key={path} href={path} className="hover:text-[#6F4E37]">{label}</a>
+            ) : (
+              <NavLink
+                key={path}
+                to={path}
+                className={({ isActive }) =>
+                  `hover:text-[#6F4E37] ${isActive ? 'text-[#6F4E37]' : ''}`
+                }
+              >
+                {label}
+              </NavLink>
+            ))}
           </nav>
           <p className="text-xs text-[#51443D]">© {new Date().getFullYear()} Saathi</p>
         </div>

@@ -13,6 +13,9 @@ const ProfileCreate = lazy(() => import('./pages/ProfileCreate.jsx'));
 const SearchProfiles = lazy(() => import('./pages/SearchProfiles.jsx'));
 const Interests = lazy(() => import('./pages/Interests.jsx'));
 const Shortlists = lazy(() => import('./pages/Shortlists.jsx'));
+const RecentlyViewed = lazy(() => import('./pages/RecentlyViewed.jsx'));
+const ProfileDetails = lazy(() => import('./pages/ProfileDetails.jsx'));
+const ProfilePreview = lazy(() => import('./pages/ProfilePreview.jsx'));
 const AccountSettings = lazy(() => import('./pages/AccountSettings.jsx'));
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard.jsx'));
 
@@ -33,9 +36,12 @@ export default function App() {
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/profiles/create" element={<ProfileCreate />} />
             <Route path="/profiles/me" element={<Navigate to="/profiles/create" replace />} />
+            <Route path="/profiles/preview" element={<ProfilePreview />} />
+            <Route path="/profiles/:id" element={<ProfileDetails />} />
             <Route path="/search" element={<SearchProfiles />} />
             <Route path="/interests" element={<Interests />} />
             <Route path="/shortlists" element={<Shortlists />} />
+            <Route path="/recently-viewed" element={<RecentlyViewed />} />
             <Route path="/settings" element={<AccountSettings />} />
             <Route path="/admin" element={<AdminDashboard />} />
           </Route>

@@ -117,14 +117,14 @@ const schema = z.object({
 });
 
 function Field({ name, label, tamil, register, errors, type = 'text', required = false, multiline = false, options, inputMode }) {
-  const controlClass = 'mt-2 w-full rounded-lg border border-[#CBC6C1] bg-white px-3 py-3 text-sm text-[#2E211A] focus:border-[#6F4E37]';
+  const controlClass = 'mt-2 w-full rounded-lg border border-[#C5A059] bg-white px-3 py-3 text-sm text-[#4B111A] focus:border-[#6B1D2A]';
   const controlProps = { id: name, ...register(name), className: controlClass, required };
 
   return (
-    <label htmlFor={name} className="block text-sm font-semibold text-[#2E211A]">
+    <label htmlFor={name} className="block text-sm font-semibold text-[#4B111A]">
       <span className="flex flex-wrap items-baseline justify-between gap-x-2">
         <span>{label}{required && <span aria-hidden="true"> *</span>}</span>
-        {tamil && <span lang="ta" className="text-xs font-normal text-[#62554D]">{tamil}</span>}
+        {tamil && <span lang="ta" className="text-xs font-normal text-[#6B1D2A]">{tamil}</span>}
       </span>
       {options ? (
         <select {...controlProps}>
@@ -214,27 +214,27 @@ export default function Register() {
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
-      <h1 className="font-display text-4xl font-semibold text-[#2E211A] sm:text-5xl">Create your account</h1>
-      <p className="mt-2 text-sm leading-6 text-[#51443D]">
+      <h1 className="font-display text-4xl font-semibold text-[#4B111A] sm:text-5xl">Create your account</h1>
+      <p className="mt-2 text-sm leading-6 text-[#6B1D2A]">
         Complete three steps at your own pace. Only your basic profile and account details are required.
       </p>
 
       <ol aria-label="Registration progress" className="mt-7 grid grid-cols-3 gap-2 sm:gap-4">
         {steps.map((item, index) => (
           <li key={item.title} aria-current={index === step ? 'step' : undefined}>
-            <div className={`h-1.5 rounded-full ${index <= step ? 'bg-[#6F4E37]' : 'bg-[#E5E4E2]'}`} />
-            <p className={`mt-2 text-xs font-semibold sm:text-sm ${index === step ? 'text-[#6F4E37]' : 'text-[#62554D]'}`}>
+            <div className={`h-1.5 rounded-full ${index <= step ? 'bg-[#6B1D2A]' : 'bg-[#FAF6F0]'}`} />
+            <p className={`mt-2 text-xs font-semibold sm:text-sm ${index === step ? 'text-[#6B1D2A]' : 'text-[#6B1D2A]'}`}>
               <span className="sr-only">Step {index + 1}: </span>{item.title}
             </p>
           </li>
         ))}
       </ol>
 
-      <form onSubmit={handleFormSubmit} noValidate className="mt-6 rounded-2xl border border-[#E5E4E2] bg-white p-5 shadow-sm sm:p-8">
+      <form onSubmit={handleFormSubmit} noValidate className="mt-6 rounded-2xl border border-[#FAF6F0] bg-white p-5 shadow-sm sm:p-8">
         <div className="mb-6">
-          <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#6F4E37]">Step {step + 1} of {steps.length}</p>
-          <h2 className="mt-2 font-display text-3xl font-semibold text-[#2E211A]">{steps[step].title}</h2>
-          <p className="mt-1 text-sm leading-6 text-[#51443D]">{steps[step].description}</p>
+          <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#6B1D2A]">Step {step + 1} of {steps.length}</p>
+          <h2 className="mt-2 font-display text-3xl font-semibold text-[#4B111A]">{steps[step].title}</h2>
+          <p className="mt-1 text-sm leading-6 text-[#6B1D2A]">{steps[step].description}</p>
         </div>
 
         {step === 0 && (
@@ -298,16 +298,16 @@ export default function Register() {
             </div>
 
             <div className="sm:col-span-2">
-              <div className="mb-5 rounded-xl bg-[#F7F5F3] p-4">
-                <h3 className="text-sm font-bold text-[#2E211A]">Create your login</h3>
-                <p className="mt-1 text-xs leading-5 text-[#51443D]">Family, community, contact and horoscope details are optional. They are saved as a private account draft and are not published to member profiles by this form.</p>
+              <div className="mb-5 rounded-xl bg-[#FAF6F0] p-4">
+                <h3 className="text-sm font-bold text-[#4B111A]">Create your login</h3>
+                <p className="mt-1 text-xs leading-5 text-[#6B1D2A]">Family, community, contact and horoscope details are optional. They are saved as a private account draft and are not published to member profiles by this form.</p>
               </div>
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field name="email" label="Email" register={register} errors={errors} type="email" required />
                 <Field name="password" label="Password" register={register} errors={errors} type="password" required />
               </div>
-              <label className="mt-5 flex items-start gap-3 text-sm leading-6 text-[#2E211A]">
-                <input type="checkbox" {...register('consent')} className="mt-1 h-4 w-4 accent-[#6F4E37]" />
+              <label className="mt-5 flex items-start gap-3 text-sm leading-6 text-[#4B111A]">
+                <input type="checkbox" {...register('consent')} className="mt-1 h-4 w-4 accent-[#6B1D2A]" />
                 <span>I confirm that I am at least 18 and accept the <Link className="font-semibold underline" to="/terms">Terms</Link> and <Link className="font-semibold underline" to="/privacy">Privacy Policy</Link>.</span>
               </label>
               {errors.consent && <p className="mt-1 text-sm text-red-700">{errors.consent.message}</p>}
@@ -316,24 +316,24 @@ export default function Register() {
         )}
 
         {message && (
-          <div role="status" className="mt-5 rounded-lg bg-[#F1EDF6] p-3 text-sm text-[#3F334B]">
+          <div role="status" className="mt-5 rounded-lg bg-[#FAF6F0] p-3 text-sm text-[#6B1D2A]">
             <p>{message}</p>
             {accountCreated && <Link to="/login" className="mt-2 inline-block font-semibold underline">Go to sign in</Link>}
           </div>
         )}
 
-        <div className="mt-8 flex items-center justify-between gap-3 border-t border-[#E5E4E2] pt-5">
+        <div className="mt-8 flex items-center justify-between gap-3 border-t border-[#FAF6F0] pt-5">
           <button type="button" onClick={() => setStep((current) => Math.max(current - 1, 0))} disabled={step === 0}
-            className="min-h-11 rounded-lg border border-[#CBC6C1] px-4 py-2 text-sm font-semibold text-[#51443D] transition hover:bg-[#F7F5F3] disabled:invisible">
+            className="min-h-11 rounded-lg border border-[#C5A059] px-4 py-2 text-sm font-semibold text-[#6B1D2A] transition hover:bg-[#FAF6F0] disabled:invisible">
             Back
           </button>
-          <span className="text-xs text-[#62554D]">Step {step + 1} of {steps.length}</span>
+          <span className="text-xs text-[#6B1D2A]">Step {step + 1} of {steps.length}</span>
           {step < steps.length - 1 ? (
-            <button type="button" onClick={nextStep} className="min-h-11 rounded-lg bg-[#6F4E37] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#523923]">
+            <button type="button" onClick={nextStep} className="min-h-11 rounded-lg bg-[#6B1D2A] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#4B111A]">
               Next
             </button>
           ) : (
-            <button type="submit" disabled={isSubmitting || accountCreated} className="min-h-11 rounded-lg bg-[#6F4E37] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#523923] disabled:opacity-60">
+            <button type="submit" disabled={isSubmitting || accountCreated} className="min-h-11 rounded-lg bg-[#6B1D2A] px-5 py-2 text-sm font-semibold text-white transition hover:bg-[#4B111A] disabled:opacity-60">
               {isSubmitting ? 'Creating account…' : accountCreated ? 'Account created' : 'Create account'}
             </button>
           )}

@@ -9,6 +9,7 @@ import { interestRoutes } from './routes/interestRoutes.js';
 import { socialRoutes } from './routes/socialRoutes.js';
 import { adminRoutes } from './routes/adminRoutes.js';
 import { uploadRoutes } from './routes/uploadRoutes.js';
+import { contentRoutes } from './routes/contentRoutes.js';
 
 export function createApp() {
   const app = express();
@@ -37,6 +38,7 @@ export function createApp() {
   app.use('/api/social', socialRoutes);
   app.use('/api/admin', adminRoutes);
   app.use('/api/uploads', uploadRoutes);
+  app.use('/api/content', contentRoutes);
 
   app.use((error, req, res, next) => {
     const status = error.statusCode || 500;

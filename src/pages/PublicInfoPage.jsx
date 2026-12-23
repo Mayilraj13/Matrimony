@@ -132,7 +132,7 @@ function InfoCard({ section }) {
 export default function PublicInfoPage({ page }) {
   return (
     <main>
-      <section className="border-b border-orange-100 bg-gradient-to-br from-orange-50 via-[#fffaf5] to-white">
+      <section className="border-b border-orange-100 bg-gradient-to-br from-orange-50 via-[#FAF6F0] to-white">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8 lg:py-20">
           {page.backLink && (
             <Link to={page.backLink.href} className="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 transition hover:text-brand-900">

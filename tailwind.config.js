@@ -4,17 +4,50 @@ export default {
   theme: {
     extend: {
       colors: {
-        mocha: '#6F4E37',
-        platinum: '#E5E4E2',
-        lavender: '#E6E0F0',
-        cocoa: '#2E211A',
+        maroon: '#6B1D2A',
+        cream: '#FAF6F0',
+        ivory: '#FFFFFF',
+        antiqueGold: '#C5A059',
+        mocha: '#6B1D2A',
+        platinum: '#FAF6F0',
+        lavender: '#C5A059',
+        cocoa: '#4B111A',
+        orange: {
+          50: '#FAF6F0',
+          100: '#FAF6F0',
+          200: '#C5A059',
+          300: '#C5A059',
+          400: '#C5A059',
+          500: '#C5A059',
+          600: '#6B1D2A',
+          700: '#6B1D2A',
+          800: '#6B1D2A',
+          900: '#4B111A'
+        },
+        gray: {
+          50: '#FFFFFF',
+          100: '#FAF6F0',
+          200: '#FAF6F0',
+          300: '#C5A059',
+          400: '#6B1D2A',
+          500: '#6B1D2A',
+          600: '#6B1D2A',
+          700: '#6B1D2A',
+          800: '#6B1D2A',
+          900: '#4B111A',
+          950: '#4B111A'
+        },
         brand: {
-          50: '#fff7ed',
-          100: '#ffedd5',
-          600: '#c2410c',
-          700: '#9a3412',
-          800: '#7c2d12',
-          900: '#431407'
+          50: '#FAF6F0',
+          100: '#FAF6F0',
+          200: '#C5A059',
+          300: '#C5A059',
+          400: '#6B1D2A',
+          500: '#6B1D2A',
+          600: '#6B1D2A',
+          700: '#6B1D2A',
+          800: '#6B1D2A',
+          900: '#4B111A'
         }
       },
       fontFamily: {

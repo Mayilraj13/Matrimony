@@ -1,53 +1,73 @@
 import { useEffect, useState } from 'react';
 import { Search } from 'lucide-react';
+import ProfileCard from '../components/ProfileCard.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
+
+const initialFilters = {
+  min_age: '',
+  max_age: '',
+  education: '',
+  occupation: '',
+  location: '',
+  mother_tongue: '',
+  religion: '',
+  community: '',
+  rasi: '',
+  star: ''
+};
 
 export default function SearchProfiles() {
   const { session } = useAuth();
   const [profiles, setProfiles] = useState([]);
-  const [filters, setFilters] = useState({});
+  const [filters, setFilters] = useState(initialFilters);
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState('');
 
   async function runSearch(event) {
     event?.preventDefault();
+    if (!session) return;
     setError('');
+    setLoading(true);
     const params = new URLSearchParams(
       Object.entries(filters).filter(([, value]) => value !== '')
     );
-    const response = await fetch(`/api/search?${params}`, {
-      headers: { Authorization: `Bearer ${session?.access_token}` }
-    });
-    if (!response.ok) {
-      setError('Unable to search profiles.');
-      return;
+    try {
+      const response = await fetch(`/api/search?${params}`, {
+        headers: { Authorization: `Bearer ${session.access_token}` }
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Unable to search profiles.');
+      setProfiles(data);
+    } catch (requestError) {
+      setError(requestError.message);
+    } finally {
+      setLoading(false);
     }
-    setProfiles(await response.json());
   }
 
   useEffect(() => {
     if (session) runSearch();
   }, [session]);
 
-  async function shortlist(profileId) {
-    await fetch('/api/social/shortlists', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${session?.access_token}`
-      },
-      body: JSON.stringify({ profile_id: profileId })
-    });
-  }
-
-  async function sendInterest(profileId) {
-    await fetch('/api/interests', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${session?.access_token}`
-      },
-      body: JSON.stringify({ profile_id: profileId })
-    });
+  async function performAction(path, profileId) {
+    setError('');
+    setMessage('');
+    try {
+      const response = await fetch(path, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${session.access_token}`
+        },
+        body: JSON.stringify({ profile_id: profileId })
+      });
+      const data = response.status === 204 ? null : await response.json();
+      if (!response.ok) throw new Error(data?.error || 'The action could not be completed.');
+      setMessage('Your request was completed.');
+    } catch (requestError) {
+      setError(requestError.message);
+    }
   }
 
   function updateFilter(key, value) {
@@ -56,28 +76,37 @@ export default function SearchProfiles() {
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-10">
-      <h1 className="text-3xl font-bold">Find profiles</h1>
-      <form onSubmit={runSearch} className="mt-6 grid gap-3 rounded-xl border border-orange-100 bg-white p-4 sm:grid-cols-3 lg:grid-cols-6">
-        <input type="number" placeholder="Minimum age" onChange={(event) => updateFilter('min_age', event.target.value)} className="rounded-lg border px-3 py-2" />
-        <input type="number" placeholder="Maximum age" onChange={(event) => updateFilter('max_age', event.target.value)} className="rounded-lg border px-3 py-2" />
-        <input placeholder="Education" onChange={(event) => updateFilter('education', event.target.value)} className="rounded-lg border px-3 py-2" />
-        <input placeholder="Occupation" onChange={(event) => updateFilter('occupation', event.target.value)} className="rounded-lg border px-3 py-2" />
-        <input placeholder="Religion (optional)" onChange={(event) => updateFilter('religion', event.target.value)} className="rounded-lg border px-3 py-2" />
-        <button className="flex items-center justify-center gap-2 rounded-lg bg-brand-700 px-4 py-2 text-white"><Search className="h-4 w-4" />Search</button>
+      <h1 className="text-3xl font-bold text-brand-900">Find profiles</h1>
+      <p className="mt-2 text-sm text-gray-700">Only approved profiles and privacy-permitted details are shown.</p>
+      <form onSubmit={runSearch} className="mt-6 grid gap-3 rounded-xl border border-orange-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-4">
+        <input type="number" min="18" max="100" placeholder="Minimum age" value={filters.min_age} onChange={(event) => updateFilter('min_age', event.target.value)} className="rounded-lg border border-orange-200 px-3 py-2" />
+        <input type="number" min="18" max="100" placeholder="Maximum age" value={filters.max_age} onChange={(event) => updateFilter('max_age', event.target.value)} className="rounded-lg border border-orange-200 px-3 py-2" />
+        <input placeholder="Education" value={filters.education} onChange={(event) => updateFilter('education', event.target.value)} className="rounded-lg border border-orange-200 px-3 py-2" />
+        <input placeholder="Occupation" value={filters.occupation} onChange={(event) => updateFilter('occupation', event.target.value)} className="rounded-lg border border-orange-200 px-3 py-2" />
+        <input placeholder="Job location" value={filters.location} onChange={(event) => updateFilter('location', event.target.value)} className="rounded-lg border border-orange-200 px-3 py-2" />
+        <input placeholder="Mother tongue" value={filters.mother_tongue} onChange={(event) => updateFilter('mother_tongue', event.target.value)} className="rounded-lg border border-orange-200 px-3 py-2" />
+        <input placeholder="Religion (optional)" value={filters.religion} onChange={(event) => updateFilter('religion', event.target.value)} className="rounded-lg border border-orange-200 px-3 py-2" />
+        <input placeholder="Community (optional)" value={filters.community} onChange={(event) => updateFilter('community', event.target.value)} className="rounded-lg border border-orange-200 px-3 py-2" />
+        <input placeholder="Rasi (optional)" value={filters.rasi} onChange={(event) => updateFilter('rasi', event.target.value)} className="rounded-lg border border-orange-200 px-3 py-2" />
+        <input placeholder="Star (optional)" value={filters.star} onChange={(event) => updateFilter('star', event.target.value)} className="rounded-lg border border-orange-200 px-3 py-2" />
+        <button disabled={loading} className="flex items-center justify-center gap-2 rounded-lg bg-brand-700 px-4 py-2 text-white disabled:opacity-60">
+          <Search className="h-4 w-4" />{loading ? 'Searching…' : 'Search'}
+        </button>
       </form>
-      {error && <p className="mt-5 text-red-600">{error}</p>}
+      {error && <p role="alert" className="mt-5 text-red-700">{error}</p>}
+      {message && <p role="status" className="mt-5 text-brand-800">{message}</p>}
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {profiles.map((profile) => (
-          <article key={profile.id} className="rounded-2xl border border-orange-100 bg-white p-5">
-            <h2 className="text-lg font-bold">{profile.full_name || 'Matrimony member'}</h2>
-            <p className="mt-2 text-sm text-gray-600">{profile.marital_status || 'Marital status not shared'} · {profile.mother_tongue || 'Language not shared'}</p>
-            <div className="mt-5 flex gap-2">
-              <button onClick={() => shortlist(profile.id)} className="flex-1 rounded-lg border px-3 py-2">Shortlist</button>
-              <button onClick={() => sendInterest(profile.id)} className="flex-1 rounded-lg bg-brand-700 px-3 py-2 text-white">Send interest</button>
-            </div>
-          </article>
+          <ProfileCard key={profile.id} profile={profile}>
+            <button onClick={() => performAction('/api/social/shortlists', profile.id)} className="flex-1 rounded-lg border border-brand-700 px-3 py-2 text-sm font-semibold text-brand-800">
+              Shortlist
+            </button>
+            <button onClick={() => performAction('/api/interests', profile.id)} className="flex-1 rounded-lg bg-brand-700 px-3 py-2 text-sm font-semibold text-white">
+              Send interest
+            </button>
+          </ProfileCard>
         ))}
-        {profiles.length === 0 && <p className="text-gray-500">No matching profiles yet.</p>}
+        {!loading && profiles.length === 0 && !error && <p className="text-gray-600">No matching approved profiles yet.</p>}
       </div>
     </main>
   );

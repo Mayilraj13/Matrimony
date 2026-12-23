@@ -27,6 +27,23 @@ Saathi is an inclusive, privacy-focused matrimonial platform built with React, V
 - Keep privileged operations and service-role credentials in the Express backend.
 - Admin role grants must be applied only by a trusted database administrator.
 
+### Role-based administration bootstrap
+
+- Apply all migrations, including `20261223000000_role_based_management.sql`, before starting the API.
+- Create the initial owner account through Supabase Auth. A trusted database owner must then grant that account the first Super Admin role in the Supabase SQL editor:
+
+  ```sql
+  insert into public.admin_roles (user_id, role, is_active)
+  values ('<auth.users UUID>', 'super_admin', true)
+  on conflict (user_id) do update set role = 'super_admin', is_active = true;
+  ```
+
+- Never add role assignment to public signup or frontend code. Admin invitations and permission changes are handled server-side by an active Super Admin.
+- Public member listings use `public.public_profile_cards`; private identity, family details, documents, and contact details are excluded from that projection.
+- Contact details are accessible to administrators only for a contact request with recorded consent from both members. Profile photos and documents remain in private storage and are returned through short-lived signed URLs after authorization.
+- Set `SUPABASE_SERVICE_ROLE_KEY` only in the Express server environment. Admin operations, signed media access, account deletions, and audit records require it.
+- The role-based migration also adds editable stories, announcements, FAQs, profile categories, and public contact-message submissions. Content management and message review require the `content.manage` permission; success stories are only public after consent is confirmed.
+
 ### Signup verification email
 
 - In Supabase Dashboard → Authentication → Email Templates → Confirm signup, set the subject to `Confirm your Saathi email address` and use `supabase/templates/confirm-signup.html` as the message body.

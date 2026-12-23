@@ -22,3 +22,30 @@ profileRoutes.put('/me', validateBody(profileSchema), async (req, res, next) => 
     next(error);
   }
 });
+
+profileRoutes.post('/me/submit', async (req, res, next) => {
+  try {
+    const client = createUserClient(req.accessToken);
+    const { data: current, error: lookupError } = await client
+      .from('profiles')
+      .select('id,verification_status,completion_percent')
+      .eq('user_id', req.user.id)
+      .maybeSingle();
+    if (lookupError) throw lookupError;
+    if (!current) return res.status(404).json({ error: 'Save your profile before submitting it for review' });
+    if (current.verification_status === 'pending') {
+      return res.status(409).json({ error: 'Your profile is already awaiting review' });
+    }
+
+    const { data, error } = await client
+      .from('profiles')
+      .update({ verification_status: 'pending' })
+      .eq('id', current.id)
+      .select('id,verification_status,completion_percent')
+      .single();
+    if (error) throw error;
+    res.json(data);
+  } catch (error) {
+    next(error);
+  }
+});

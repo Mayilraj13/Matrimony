@@ -155,9 +155,6 @@ export default function Home() {
   const [displayFaqs, setDisplayFaqs] = useState(faqs);
   const [announcements, setAnnouncements] = useState([]);
   const [contentError, setContentError] = useState('');
-  const [contactForm, setContactForm] = useState({ name: '', email: '', subject: '', message: '' });
-  const [contactStatus, setContactStatus] = useState('');
-  const [contactSubmitting, setContactSubmitting] = useState(false);
   const [lookingFor, setLookingFor] = useState('');
   const [ageRange, setAgeRange] = useState('');
   const [community, setCommunity] = useState('');
@@ -249,27 +246,6 @@ export default function Home() {
         ? 'Your preferences are ready. Create a profile to explore introductions that fit.'
         : 'Choose one or more preferences, or create a profile to begin exploring.'
     );
-  }
-
-  async function submitContactMessage(event) {
-    event.preventDefault();
-    setContactStatus('');
-    setContactSubmitting(true);
-    try {
-      const response = await fetch('/api/content/contact-messages', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(contactForm)
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || 'Unable to send your message.');
-      setContactForm({ name: '', email: '', subject: '', message: '' });
-      setContactStatus('Thank you. Your message has been sent to our team.');
-    } catch (error) {
-      setContactStatus(error.message);
-    } finally {
-      setContactSubmitting(false);
-    }
   }
 
   function showSlide(index) {
@@ -542,40 +518,20 @@ export default function Home() {
 
       <section id="contact" data-reveal className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-16 sm:px-6 lg:px-8">
         <div className="relative grid gap-8 overflow-hidden rounded-[1.75rem] bg-[#4B111A] px-6 py-10 text-white sm:px-10 sm:py-12 md:grid-cols-[1.2fr_.8fr] md:items-start">
-          <div aria-hidden="true" className="saathi-ribbon absolute -right-40 -top-40 h-[420px] w-[600px] opacity-50" />
+          <div aria-hidden="true" className="saathi-ribbon absolute -right-40 -top-56 h-[420px] w-[600px] opacity-50" />
           <div className="relative z-10 max-w-2xl">
             <h2 className="font-display text-4xl leading-tight sm:text-5xl">We’re here to help.</h2>
-            <p className="mt-4 max-w-xl leading-7 text-white/80">Have a question about getting started or using Saathi? Send our team a message or reach us by email.</p>
-            <form onSubmit={submitContactMessage} className="mt-6 grid gap-3 sm:grid-cols-2">
-              <label className="grid gap-1 text-sm font-medium">Name<input required minLength="2" maxLength="120" value={contactForm.name} onChange={(event) => setContactForm({ ...contactForm, name: event.target.value })} className="rounded-lg border border-white/30 bg-white px-3 py-2 text-[#4B111A]" /></label>
-              <label className="grid gap-1 text-sm font-medium">Email<input required type="email" maxLength="254" value={contactForm.email} onChange={(event) => setContactForm({ ...contactForm, email: event.target.value })} className="rounded-lg border border-white/30 bg-white px-3 py-2 text-[#4B111A]" /></label>
-              <label className="grid gap-1 text-sm font-medium sm:col-span-2">Subject<input required minLength="2" maxLength="200" value={contactForm.subject} onChange={(event) => setContactForm({ ...contactForm, subject: event.target.value })} className="rounded-lg border border-white/30 bg-white px-3 py-2 text-[#4B111A]" /></label>
-              <label className="grid gap-1 text-sm font-medium sm:col-span-2">Message<textarea required minLength="10" maxLength="4000" rows="4" value={contactForm.message} onChange={(event) => setContactForm({ ...contactForm, message: event.target.value })} className="rounded-lg border border-white/30 bg-white px-3 py-2 text-[#4B111A]" /></label>
-              <button disabled={contactSubmitting} className="w-fit rounded-lg bg-[#C5A059] px-5 py-2.5 font-semibold text-[#4B111A] disabled:opacity-60">{contactSubmitting ? 'Sending…' : 'Send message'}</button>
-              {contactStatus && <p role="status" className="self-center text-sm sm:col-span-2">{contactStatus}</p>}
-            </form>
+            <p className="mt-4 max-w-xl leading-7 text-white/80">Have a question about getting started or using Saathi? Reach us by email or connect with us on social media.</p>
           </div>
-          <div className="relative z-10 grid gap-3 sm:grid-cols-3 md:grid-cols-1">
-            <a href="mailto:contact@saathi.com" className="flex min-h-16 items-center gap-3 rounded-xl bg-white/10 px-4 py-3 text-white transition hover:bg-white/20 focus-visible:outline-white">
-              <Mail className="h-5 w-5 shrink-0" aria-hidden="true" />
-              <span className="min-w-0">
-                <span className="block text-xs font-semibold uppercase tracking-wide text-white/70">Email</span>
-                <span className="block break-all text-sm font-semibold">contact@saathi.com</span>
-              </span>
+          <div className="relative z-10 flex items-end justify-start gap-3 self-end md:justify-end">
+            <a href="mailto:contact@saathi.com" aria-label="Email Saathi" title="Email Saathi" className="flex h-11 w-11 items-center justify-center rounded-lg bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              <Mail className="h-5 w-5" aria-hidden="true" />
             </a>
-            <a href="https://www.linkedin.com/company/saathi2005/" target="_blank" rel="noopener noreferrer" className="flex min-h-16 items-center gap-3 rounded-xl bg-white/10 px-4 py-3 text-white transition hover:bg-white/20 focus-visible:outline-white">
-              <Linkedin className="h-5 w-5 shrink-0" aria-hidden="true" />
-              <span className="min-w-0">
-                <span className="block text-xs font-semibold uppercase tracking-wide text-white/70">LinkedIn</span>
-                <span className="block text-sm font-semibold">Saathi</span>
-              </span>
+            <a href="https://www.linkedin.com/company/saathi2005/" target="_blank" rel="noopener noreferrer" aria-label="Saathi on LinkedIn" title="Saathi on LinkedIn" className="flex h-11 w-11 items-center justify-center rounded-lg bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              <Linkedin className="h-5 w-5" aria-hidden="true" />
             </a>
-            <a href="https://www.instagram.com/saathi2005/" target="_blank" rel="noopener noreferrer" className="flex min-h-16 items-center gap-3 rounded-xl bg-white/10 px-4 py-3 text-white transition hover:bg-white/20 focus-visible:outline-white">
-              <Instagram className="h-5 w-5 shrink-0" aria-hidden="true" />
-              <span className="min-w-0">
-                <span className="block text-xs font-semibold uppercase tracking-wide text-white/70">Instagram</span>
-                <span className="block text-sm font-semibold">@saathi2005</span>
-              </span>
+            <a href="https://www.instagram.com/saathi2005/" target="_blank" rel="noopener noreferrer" aria-label="Saathi on Instagram" title="Saathi on Instagram" className="flex h-11 w-11 items-center justify-center rounded-lg bg-white/10 text-white transition hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              <Instagram className="h-5 w-5" aria-hidden="true" />
             </a>
           </div>
         </div>
